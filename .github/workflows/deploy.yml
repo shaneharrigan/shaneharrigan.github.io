@@ -41,6 +41,8 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Build site
+        env:
+          PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
         run: npm run build
 
       - name: Configure Pages

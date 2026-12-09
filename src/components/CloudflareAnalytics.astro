@@ -1,0 +1,30 @@
+---
+import { PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN } from 'astro:env/client';
+
+const token = PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN;
+if (token && !/^[a-f0-9]{32}$/i.test(token)) {
+	throw new Error('PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN must be a 32-character hexadecimal site token.');
+}
+if (token && !Astro.site) {
+	throw new Error('Cloudflare Web Analytics requires the Astro site URL to be configured.');
+}
+---
+
+{import.meta.env.PROD && token && (
+	<script is:inline data-site-token={token} data-site-host={Astro.site?.hostname}>
+		const loader = document.currentScript;
+		if (
+			loader instanceof HTMLScriptElement &&
+			location.protocol === 'https:' &&
+			location.hostname === loader.dataset.siteHost &&
+			navigator.doNotTrack !== '1'
+		) {
+			const beacon = document.createElement('script');
+			beacon.type = 'module';
+			beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+			beacon.dataset.cfBeacon = JSON.stringify({ token: loader.dataset.siteToken });
+			beacon.addEventListener('error', () => console.warn('Cloudflare Web Analytics could not be loaded.'));
+			document.body.append(beacon);
+		}
+	</script>
+)}

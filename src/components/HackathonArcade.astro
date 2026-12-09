@@ -1,0 +1,141 @@
+<div class="hackathon-pixel-art" data-hackathon-art aria-hidden="true">
+	<svg viewBox="0 0 240 112" width="360" height="168" shape-rendering="crispEdges" focusable="false">
+		<defs>
+			<linearGradient id="hackathon-rainbow" x1="0" y1="0" x2="1" y2="1">
+				<stop offset="0%" stop-color="#ff568b" />
+				<stop offset="25%" stop-color="#ffcf56" />
+				<stop offset="50%" stop-color="#59e8a5" />
+				<stop offset="75%" stop-color="#59b9ff" />
+				<stop offset="100%" stop-color="#bb7bff" />
+			</linearGradient>
+		</defs>
+		<g class="pixel-confetti">
+			<path class="cyan" d="M20 20h4v8h-4zM112 8h4v4h-4zm104 44h4v8h-4z" />
+			<path class="pink" d="M32 48h4v4h-4zm164-32h4v8h-4zm-88 72h4v4h-4z" />
+			<path class="gold" d="M120 36h4v4h4v4h-4v4h-4v-4h-4v-4h4zM8 72h4v4H8zm220-52h4v4h-4z" />
+		</g>
+		{[44, 140].map((x, index) => (
+			<g class:list={['pixel-trophy', { second: index === 1 }]} transform={`translate(${x} 24)`}>
+				<g class="trophy-motion">
+					<path class="cup" d="M12 0h40v8h12v24H52v8h-8v8h-8v16h12v8H16v-8h12V48h-8v-8h-8v-8H0V8h12z" />
+					<path class="handle-space" d="M4 12h8v16H4zm48 0h8v16h-8z" />
+					<path class="cup-highlight" d="M16 4h32v4H16zm0 8h4v16h-4zm4 56h24v4H20z" />
+				</g>
+			</g>
+		))}
+		<path class="pixel-ground" d="M36 100h76v4H36zm96 0h76v4h-76z" />
+	</svg>
+</div>
+
+<script>
+	const art = document.querySelector<HTMLElement>('[data-hackathon-art]');
+
+	if (art) {
+		const sequence = 'HACKATHON';
+		let buffer = '';
+		let timer: number | undefined;
+
+		const stop = () => {
+			window.clearTimeout(timer);
+			timer = undefined;
+			buffer = '';
+			art.classList.remove('is-party');
+		};
+
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape') {
+				stop();
+				return;
+			}
+
+			const target = event.target;
+			if (
+				event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey ||
+				(target instanceof Element && target.closest('input, textarea, select, [role="textbox"]')) ||
+				(target instanceof HTMLElement && target.isContentEditable)
+			) {
+				buffer = '';
+				return;
+			}
+
+			if (event.repeat) return;
+			if (event.key.length !== 1) {
+				buffer = '';
+				return;
+			}
+
+			buffer = (buffer + event.key.toUpperCase()).slice(-sequence.length);
+			if (buffer === sequence) {
+				buffer = '';
+				window.clearTimeout(timer);
+				art.classList.add('is-party');
+				timer = window.setTimeout(stop, 10_000);
+			}
+		});
+	}
+</script>
+
+<style>
+	.hackathon-pixel-art {
+		width: 360px;
+		max-width: 100%;
+		margin: 2.5rem auto 1rem;
+		pointer-events: none;
+	}
+
+	.hackathon-pixel-art svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.cup { fill: #c88911; }
+	.second .cup { fill: #9a78be; }
+	.handle-space { fill: #fff; }
+	.cup-highlight { fill: #ffe6a3; }
+	.second .cup-highlight { fill: #e5d4fa; }
+	.cyan { fill: #2c8f9e; }
+	.pink { fill: #bb5486; }
+	.gold { fill: #c88911; }
+	.pixel-ground { fill: #e5e9f0; }
+
+	.is-party .cup { fill: url(#hackathon-rainbow); }
+	.is-party svg { animation: rainbow-cycle 3s linear infinite; }
+
+	.is-party .trophy-motion {
+		transform-box: fill-box;
+		transform-origin: center bottom;
+		animation: trophy-dance 1.6s ease-in-out infinite;
+	}
+
+	.is-party .second .trophy-motion { animation-delay: -0.8s; }
+
+	.is-party .pixel-confetti {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: confetti-dance 2s ease-in-out infinite;
+	}
+
+	@keyframes rainbow-cycle {
+		from { filter: hue-rotate(0deg) drop-shadow(0 0 3px #bb7bff); }
+		to { filter: hue-rotate(360deg) drop-shadow(0 0 3px #bb7bff); }
+	}
+
+	@keyframes trophy-dance {
+		0%, 100% { transform: translateY(0) rotate(-3deg); }
+		50% { transform: translateY(-6px) rotate(3deg); }
+	}
+
+	@keyframes confetti-dance {
+		0%, 100% { transform: translateY(0) rotate(-4deg); }
+		50% { transform: translateY(4px) rotate(4deg); }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.is-party svg,
+		.is-party .trophy-motion,
+		.is-party .pixel-confetti {
+			animation: none;
+		}
+	}
+</style>

@@ -7,6 +7,26 @@ import styles from '../styles/talks.module.css';
 
 const appearances = [
 	{
+		date: 'October 2026',
+		title: 'Vantage',
+		event: 'Microsoft Annual Hackathon',
+		kind: 'Trust By Design winner',
+		description:
+			'Won the Trust By Design category for Vantage, less than three months after joining Microsoft.',
+		href: '/blog/two-hackathon-wins-at-microsoft/',
+		source: 'Hackathon reflections',
+	},
+	{
+		date: 'October 2026',
+		title: 'Dispatch',
+		event: 'Microsoft Annual Hackathon',
+		kind: 'AI Innovation winner',
+		description:
+			'Won the AI Innovation category for Dispatch, less than three months after joining Microsoft.',
+		href: '/blog/two-hackathon-wins-at-microsoft/',
+		source: 'Hackathon reflections',
+	},
+	{
 		date: 'July 2021',
 		title: 'ROT-Harris: A Dynamic Approach to Asynchronous Interest Point Detection',
 		event: 'Machine Vision and Applications 2021',
@@ -118,8 +138,8 @@ const appearances = [
 					<p class={styles.eyebrow}>Research in public</p>
 					<h1>Talks &amp; Awards</h1>
 					<p>
-						Conference talks, posters, and the occasional attempt to explain several years of
-						research in three minutes.
+						Hackathon wins, conference talks, posters, and the occasional attempt to explain
+						several years of research in three minutes.
 					</p>
 				</header>
 
@@ -135,7 +155,11 @@ const appearances = [
 								</div>
 								<h2>{appearance.title}</h2>
 								<p>{appearance.description}</p>
-								<a href={appearance.href} target="_blank" rel="noopener noreferrer">
+								<a
+									href={appearance.href}
+									target={appearance.href.startsWith('https://') ? '_blank' : undefined}
+									rel={appearance.href.startsWith('https://') ? 'noopener noreferrer' : undefined}
+								>
 									{appearance.source}<span aria-hidden="true"> -&gt;</span>
 								</a>
 							</div>

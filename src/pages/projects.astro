@@ -7,6 +7,26 @@ import styles from '../styles/projects.module.css';
 
 const projects = [
 	{
+		id: 'vantage',
+		name: 'Vantage',
+		language: 'Trust By Design winner',
+		tone: 'green',
+		description:
+			'Winner of the Trust By Design category at the October 2026 Microsoft Annual Hackathon, less than three months after I joined Microsoft.',
+		details: ['Microsoft Annual Hackathon', 'October 2026'],
+		href: '/blog/two-hackathon-wins-at-microsoft/',
+	},
+	{
+		id: 'dispatch',
+		name: 'Dispatch',
+		language: 'AI Innovation winner',
+		tone: 'yellow',
+		description:
+			'Winner of the AI Innovation category at the October 2026 Microsoft Annual Hackathon, less than three months after I joined Microsoft.',
+		details: ['Microsoft Annual Hackathon', 'October 2026'],
+		href: '/blog/two-hackathon-wins-at-microsoft/',
+	},
+	{
 		id: 'tinybatch',
 		name: 'TinyBatch',
 		language: 'Go',
@@ -44,7 +64,7 @@ const projects = [
 	<head>
 		<BaseHead
 			title={`Projects | ${SITE_TITLE}`}
-			description="Software projects by Shane Harrigan, from embedded systems to distributed infrastructure."
+			description="Software projects by Shane Harrigan, from award-winning AI tools to embedded systems and distributed infrastructure."
 		/>
 	</head>
 	<body>
@@ -55,8 +75,8 @@ const projects = [
 					<p class={styles.eyebrow}>Selected work</p>
 					<h1>Projects</h1>
 					<p>
-						Small systems built to answer larger questions. These projects range from scheduling
-						work across machines to scheduling it on a microcontroller.
+						Systems built to answer larger questions. These projects range from AI-assisted
+						engineering workflows to scheduling work across machines and on a microcontroller.
 					</p>
 				</header>
 
@@ -66,9 +86,11 @@ const projects = [
 							id={project.id}
 							class={styles.project}
 							href={project.href}
-							target="_blank"
-							rel="noopener noreferrer"
-							aria-label={`View ${project.name} on GitHub`}
+							target={project.href.startsWith('https://') ? '_blank' : undefined}
+							rel={project.href.startsWith('https://') ? 'noopener noreferrer' : undefined}
+							aria-label={project.href.startsWith('https://')
+								? `View ${project.name} on GitHub`
+								: `Read about ${project.name}`}
 						>
 							<div class={styles.projectNumber} aria-hidden="true">
 								{String(index + 1).padStart(2, '0')}
@@ -79,11 +101,13 @@ const projects = [
 									<span class:list={[styles.language, styles[project.tone]]}>{project.language}</span>
 								</div>
 								<p>{project.description}</p>
-								<ul class={styles.details} aria-label={`${project.name} technologies`}>
+								<ul class={styles.details} aria-label={`${project.name} highlights`}>
 									{project.details.map((detail) => <li>{detail}</li>)}
 								</ul>
 							</div>
-							<span class={styles.projectAction} aria-hidden="true">View source</span>
+							<span class={styles.projectAction} aria-hidden="true">
+								{project.href.startsWith('https://') ? 'View source' : 'Read the story'}
+							</span>
 						</a>
 					))}
 				</section>

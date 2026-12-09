@@ -1,0 +1,51 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Analytics & Privacy | ${SITE_TITLE}`}
+			description="How this site uses Cloudflare Web Analytics to understand traffic and performance."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<article>
+				<h1>Analytics &amp; privacy</h1>
+				<p>
+					The published site uses Cloudflare Web Analytics to understand page views, popular
+					pages, referring sites, and real-world performance. This includes Core Web Vitals:
+					loading speed, responsiveness, and layout stability.
+				</p>
+				<p>
+					Cloudflare may receive page paths, referrer information, browser and device details,
+					country-level information, and performance measurements. Performance reports can
+					include CSS selectors identifying elements that affect these measurements.
+				</p>
+				<p>
+					Cloudflare states that its Web Analytics does not use cookies or local storage
+					for analytics and does not fingerprint individual visitors. This site does not add
+					custom analytics events, visitor identifiers, or tracking of form contents.
+				</p>
+				<p>
+					Analytics still involves requests to Cloudflare, which receives network connection
+					information. Cookie-free does not mean that no data is processed by a third party.
+					Read more in the <a href="https://developers.cloudflare.com/web-analytics/">Cloudflare
+					Web Analytics documentation</a> and
+					 <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.
+				</p>
+				<p>
+					This notice covers site analytics. The <a href="/contact/">contact form</a> is
+					processed separately by <a href="https://formspree.io/legal/privacy-policy/">Formspree</a>.
+				</p>
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>

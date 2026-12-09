@@ -3,7 +3,7 @@
 import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig, envField, fontProviders } from 'astro/config';
 import rehypeKatex from 'rehype-katex';
 import rehypeMermaid from 'rehype-mermaid';
 import remarkMath from 'remark-math';
@@ -13,6 +13,15 @@ export default defineConfig({
 	base: '/',
 	site: 'https://shaneharrigan.github.io',
 	output: 'static',
+	env: {
+		schema: {
+			PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN: envField.string({
+				context: 'client',
+				access: 'public',
+				optional: true,
+			}),
+		},
+	},
 	markdown: {
 		syntaxHighlight: {
 			type: 'shiki',
